@@ -1,0 +1,42 @@
+# 의존성
+node_modules/
+
+# Expo — 로컬 캐시와 자동 생성 파일
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# 네이티브 폴더 — prebuild가 app.json에서 다시 만든다 (CNG)
+/android
+/ios
+
+# 서명 키 · 인증서 — 절대 커밋하면 안 되는 것
+*.jks
+*.keystore
+*.p8
+*.p12
+*.key
+*.pem
+*.mobileprovision
+
+# Metro(RN 번들러) 임시 파일
+.metro-health-check*
+
+# 로그
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# 환경 변수 — 로컬 값
+.env*.local
+
+# TypeScript 빌드 캐시
+*.tsbuildinfo
+
+# OS · 편집기
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/

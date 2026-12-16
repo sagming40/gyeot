@@ -1,0 +1,14 @@
+# 이 파일이 최상위 설정이다 ─ 상위 폴더를 더 찾지 않도록
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 2
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# MARKDOWN은 줄 끝 공백 2칸이 줄바꿈 뜻이라 지우지 않게
+[*.md]
+trim_trailing_whitespace = false
