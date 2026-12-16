@@ -28,7 +28,30 @@ React Native + Expo(SDK 58), 기록은 SQLCipher로 암호화한 SQLite. 왜 이
 
 ## 실행
 
-아직 앱 코드가 없다. M0에서 개발 빌드를 만들면 여기에 실행 방법을 적는다.
+Expo Go가 아니라 개발 빌드(development build)로 돌린다. SQLCipher가 Expo Go에서 안 되기 때문이다. Windows · Android 폰(USB 디버깅 허용) 기준이다.
+
+```powershell
+npm install
+$env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"   # 이 터미널에서만 JDK 21
+npx expo prebuild --platform android                              # android/ 생성 (커밋하지 않는다)
+```
+
+`android\local.properties`에 CMake 3.31.6을 지정한다(Windows 긴 경로 오류 방지).
+
+```properties
+cmake.dir=C\:\\Users\\Windows\\AppData\\Local\\Android\\Sdk\\cmake\\3.31.6
+```
+
+```powershell
+npx expo run:android          # 빌드 · 폰 설치 · Metro 시작 (첫 빌드 약 6분)
+```
+
+폰이 PC와 다른 망(LTE 등)이면 USB로 Metro를 잇는다. JS만 바꿨을 때도 이 방법으로 다시 띄우면 된다.
+
+```powershell
+adb reverse tcp:8081 tcp:8081
+npx expo start --localhost    # 뜨면 a
+```
 
 ## 문서
 

@@ -47,7 +47,9 @@
 ## 시험 앱 · 개발 빌드 규칙
 - 빌드 · 폰 설치 · 재빌드를 오가는 일은 돌리기 전에 예상 무게를 한 줄로 말한다. 집 PC에서 할지 회사 PC로 미룰지는 사용자가 정한다(전역 "조사 · 확인 원칙").
 - 문서로 확인 못 하는 연결을 볼 시험 앱은 이 저장소 밖 짧은 경로(예: `D:\x`)에 만든다. Windows 긴 경로 오류를 피하려는 것이다. 끝나면 폴더를 지우고, 폰에 깐 시험 패키지는 `adb uninstall`로 지운다. 지운 것을 DEVLOG에 적는다.
-- Windows 릴리스 빌드는 CMake 3.31.6을 `android/local.properties`의 `cmake.dir`로 지정해야 한다(기본 3.22.1의 ninja가 긴 경로에서 막힌다, decisions/0001 "감수할 것").
+- Windows 빌드는 CMake 3.31.6을 `android/local.properties`의 `cmake.dir`로 지정한다(기본 3.22.1의 ninja가 긴 경로에서 막힌다, decisions/0001 "감수할 것"). `prebuild --clean`을 하면 이 줄이 사라지니 다시 넣는다.
+- JDK는 Android Studio JBR 21을 터미널에서만 `JAVA_HOME`으로 잡는다. PATH의 Temurin 25로는 아직 빌드해 보지 않았다.
+- 폰이 PC와 다른 망이면 `adb reverse tcp:8081 tcp:8081` + `npx expo start --localhost`로 Metro를 잇는다. 실행 순서 전체는 README "실행".
 
 ## 시작할 때
 ```powershell

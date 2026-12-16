@@ -6,9 +6,36 @@
 ## 현재 상태
 
 - **지금 단계**: M0 · 기틀.
-- **진행 중**: 설정 파일 세 개(`.editorconfig` · `.gitattributes` · `.gitignore`)를 사용자가 직접 친다(타이핑 학습 모드).
-- **다음에 할 일**: 세 파일 검수 · 커밋. 그다음 Expo 개발 빌드를 사용자 폰에 깔고 SQLCipher가 켜졌는지 본다(M0 완료 기준).
-- **기기별**: 개발 빌드는 빌드 · 폰 설치 · 재빌드를 오가 사용량이 든다. 돌리기 전에 예상 무게를 말하고, 집 PC에서 할지 회사 PC로 미룰지 사용자가 정한다.
+- **진행 중**: M0 완료 기준은 넘었다(폰에서 "SQLCipher 켜짐 · 4.17.0 community"). 닫기 점검 전이다.
+- **다음에 할 일**: `milestone-close`로 M0 닫기 점검. 그다음 M1(캐릭터 · 화면 시안).
+- **기기별**: 집 PC에서 개발 빌드가 돈다(README "실행"). 회사 PC · 노트북은 아직 세팅 전.
+
+## 2026-12-16 (2) · 프로젝트 뼈대 · 첫 개발 빌드 (집 PC)
+
+**한 일** — 명령 · 파일은 전부 사용자가 직접 쳤다(타이핑 학습 모드).
+- `.editorconfig` · `.gitattributes` · `.gitignore`를 썼다. `git check-attr` · `check-ignore`로 동작을 봤다.
+- `create-expo-app` 5.0.0 + `expo-template-blank-typescript@sdk-58`로 뼈대를 만들었다. expo 58.1.3 · react-native 0.88.2 · react 19.3.0 · typescript 6.0.3.
+- `npx expo install expo-sqlite expo-dev-client`(58.0.19 · 58.0.23). `app.json`에 `android.package` `com.sagming.gyeot`, plugins에 `useSQLCipher: true`.
+- `App.tsx`: 시작 때 `PRAGMA cipher_version`을 읽어 화면에 보여 준다. `tsc --noEmit` 통과.
+- `npx expo prebuild` → `npx expo run:android`: `BUILD SUCCESSFUL in 5m 52s`, debug APK 70.5MB. 폰(SM-S937N)에 `com.sagming.gyeot` 설치.
+- **M0 완료 기준 관찰값**: 폰 화면 "SQLCipher 켜짐 · 4.17.0 community".
+
+**[설계]**
+- 템플릿은 Default가 아니라 Blank(TypeScript)로 했다. 화면 이동(Expo Router)은 M2에서 사용자가 직접 붙인다.
+- `npm audit`의 moderate 3건(빌드 도구 `@expo/fingerprint` → `minimatch`)은 두었다. 제안된 fix가 expo를 52로 내린다.
+
+**막힌 것**
+- **사전 검증에서 발견** — `create-expo`는 `README.md` · `CLAUDE.md` · `.editorconfig`가 있는 폴더에서 멈춘다(소스 `utils/dir.ts`의 허용 목록). `D:\x\gyeot`에 만든 뒤 `robocopy`로 옮겼다. 임시 폴더는 사용자가 지웠다(드라이브 바로 아래 폴더라 Claude의 `rm`은 안전 장치에 막힘).
+- **겪음** — `git diff --no-index .gitignore …`가 "Could not access"로 실패. 원인: 터미널이 stack-research 폴더에 있어 상대 경로가 거기서 풀렸다. 해결: `cd D:\_dev\gyeot`.
+- **겪음** — 앱이 뜨자 `java.net.ConnectException: Failed to connect to /192.168.219.105:8081`(`ECONNREFUSED`). 원인: 폰이 LTE라 PC의 Metro에 닿지 않았다. 해결: `adb reverse tcp:8081 tcp:8081` + `npx expo start --localhost`. 다시 빌드할 필요는 없었다. 배운 것: 개발 빌드는 네이티브 껍데기(APK)와 JS(Metro)가 따로 오간다.
+- 긴 경로 오류는 나지 않았다. 빌드 전에 `cmake.dir`을 CMake 3.31.6으로 미리 지정했고 `JAVA_HOME`을 JBR 21로 잡았다. 지정 없이도 debug 빌드가 되는지는 확인하지 않았다.
+- `npx expo run:android`가 `package.json` 스크립트를 `expo run:android` · `expo run:ios`로 바꿨다(개발 빌드용). 그대로 커밋했다.
+
+**이번 세션 커밋** (main)
+- `eac4b66` 문서 · 설정(squash) → `19aafab` 뼈대 → `30f4403` SQLCipher · dev-client → `68d0735` 점검 화면 → 이 기록 커밋.
+
+**다음에 할 일**
+- `milestone-close`로 M0 닫기 점검 → 사용자가 본 뒤 ✅.
 
 ## 2026-12-16 (1) · 스택 결정 · PLAN · 메인 문구 (집 PC)
 
