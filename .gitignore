@@ -20,6 +20,10 @@ expo-env.d.ts
 *.pem
 *.mobileprovision
 
+# Kotlin 빌드 캐시 · 병합 충돌 때 남는 원본 사본
+.kotlin/
+*.orig.*
+
 # Metro(RN 번들러) 임시 파일
 .metro-health-check*
 
