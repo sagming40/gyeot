@@ -7,8 +7,9 @@
 
 - **지금 단계**: M0 · 기틀.
 - **진행 중**: M0 완료 기준은 넘었다(폰에서 "SQLCipher 켜짐 · 4.17.0 community"). 닫기 점검 전이다.
-- **다음에 할 일**: `milestone-close`로 M0 닫기 점검. 그다음 M1(캐릭터 · 화면 시안).
-- **기기별**: 집 PC에서 개발 빌드가 돈다(README "실행"). 회사 PC · 노트북은 아직 세팅 전.
+- **다음에 할 일**: 회사 PC에서 `milestone-close`로 M0 닫기 점검(사용자 결정). 그다음 M1(캐릭터 · 화면 시안).
+- **회사 PC에서 확인할 것**: 저장소 clone · CLAUDE.md "기기" 표 채우기. Android SDK · CMake 3.31.6 · NDK 27.1이 있는지 본다(DEVTOOLS 11-23판은 "SDK 없음", stack-research는 12-07에 깔았다고 적음).
+- **기기별**: 집 PC는 개발 빌드가 돈다(README "실행"). 노트북은 세팅 전.
 
 ## 2026-12-16 (2) · 프로젝트 뼈대 · 첫 개발 빌드 (집 PC)
 
@@ -32,10 +33,10 @@
 - `npx expo run:android`가 `package.json` 스크립트를 `expo run:android` · `expo run:ios`로 바꿨다(개발 빌드용). 그대로 커밋했다.
 
 **이번 세션 커밋** (main)
-- `eac4b66` 문서 · 설정(squash) → `19aafab` 뼈대 → `30f4403` SQLCipher · dev-client → `68d0735` 점검 화면 → 이 기록 커밋.
+- `eac4b66` 문서 · 설정(squash) → `19aafab` 뼈대 → `30f4403` SQLCipher · dev-client → `68d0735` 점검 화면 → `63b4226` 빌드 기록 · README 실행법.
 
 **다음에 할 일**
-- `milestone-close`로 M0 닫기 점검 → 사용자가 본 뒤 ✅.
+- M0 닫기 점검은 회사 PC에서 한다(사용자, 사용량 · 확인이 많이 드는 일이라서). `milestone-close` → 사용자가 본 뒤 ✅.
 
 ## 2026-12-16 (1) · 스택 결정 · PLAN · 메인 문구 (집 PC)
 
