@@ -47,8 +47,8 @@
 ## 시험 앱 · 개발 빌드 규칙
 - 빌드 · 폰 설치 · 재빌드를 오가는 일은 돌리기 전에 예상 무게를 한 줄로 말한다. 집 PC에서 할지 회사 PC로 미룰지는 사용자가 정한다(전역 "조사 · 확인 원칙").
 - 문서로 확인 못 하는 연결을 볼 시험 앱은 이 저장소 밖 짧은 경로(예: `D:\x`)에 만든다. Windows 긴 경로 오류를 피하려는 것이다. 끝나면 폴더를 지우고, 폰에 깐 시험 패키지는 `adb uninstall`로 지운다. 지운 것을 DEVLOG에 적는다.
-- Windows 빌드는 CMake 3.31.6을 `android/local.properties`의 `cmake.dir`로 지정한다(기본 3.22.1의 ninja가 긴 경로에서 막힌다, decisions/0001 "감수할 것"). `prebuild --clean`을 하면 이 줄이 사라지니 다시 넣는다.
-- JDK는 Android Studio JBR 21을 터미널에서만 `JAVA_HOME`으로 잡는다. PATH의 Temurin 25로는 아직 빌드해 보지 않았다.
+- Windows 빌드는 CMake 3.31.6을 `android/local.properties`의 `cmake.dir`로 지정한다(기본 3.22.1의 ninja가 긴 경로에서 막힌다, decisions/0001 "감수할 것"). `ANDROID_HOME`이 없는 기기는 `sdk.dir`도 같이 적는다. `prebuild --clean`을 하면 이 파일이 사라지니 다시 넣는다.
+- JDK는 Android Studio 동봉 JBR을 터미널에서만 `JAVA_HOME`으로 잡는다. 집 PC는 JBR 21, 회사 PC는 JBR 25.0.4.1로 빌드됐다(2026-12-17). PATH의 Temurin 25로는 빌드해 보지 않았다.
 - 폰이 PC와 다른 망이면 `adb reverse tcp:8081 tcp:8081` + `npx expo start --localhost`로 Metro를 잇는다. 실행 순서 전체는 README "실행".
 
 ## 시작할 때
@@ -67,7 +67,7 @@ git pull --ff-only      # 다른 기기에서 push한 것 받기. 실패하면 �
 | 기기 | 계정 | 경로 | 메모 |
 |---|---|---|---|
 | 집 PC | 개인(Pro) | `D:\_dev\gyeot` | 2026-12-08 시작. Node 24 · Android SDK |
-| 회사 PC | 회사(Ultra) | ⬜ | |
+| 회사 PC | 회사(Ultra) | `C:\_dev\gyeot` | 2026-12-17 첫 빌드. Node 24 · Android SDK · CMake 3.31.6 · JBR 25. C: 남은 용량이 12GB대라 빌드 캐시를 본다 |
 | 노트북 | 개인(Pro) | ⬜ | |
 
 기기별 도구 현황은 `~/.claude/DEVTOOLS.md`.

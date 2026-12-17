@@ -30,27 +30,34 @@ React Native + Expo(SDK 58), 기록은 SQLCipher로 암호화한 SQLite. 왜 이
 
 Expo Go가 아니라 개발 빌드(development build)로 돌린다. SQLCipher가 Expo Go에서 안 되기 때문이다. Windows · Android 폰(USB 디버깅 허용) 기준이다.
 
+처음 한 번, Android SDK에 CMake 3.31.6을 깐다(Windows 긴 경로 오류 방지). cmdline-tools 24부터 `sdkmanager.bat "cmake;3.31.6"`은 `;`에서 쪼개져 실패하니 `android.exe`를 바로 부른다.
+
 ```powershell
-npm install
-$env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"   # 이 터미널에서만 JDK 21
+& "$env:LOCALAPPDATA\Android\Sdk\cmdline-tools\latest\bin\android.exe" --sdk="$env:LOCALAPPDATA\Android\Sdk" sdk install cmake/3.31.6
+```
+
+```powershell
+npm ci
+$env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"   # 이 터미널에서만 Android Studio 동봉 JDK
 npx expo prebuild --platform android                              # android/ 생성 (커밋하지 않는다)
 ```
 
-`android\local.properties`에 CMake 3.31.6을 지정한다(Windows 긴 경로 오류 방지).
+`android\local.properties`를 만들어 CMake 3.31.6을 지정한다. `<사용자>`는 그 PC의 Windows 사용자 이름이다. `ANDROID_HOME` 환경 변수가 없는 PC는 `sdk.dir`도 적는다.
 
 ```properties
-cmake.dir=C\:\\Users\\Windows\\AppData\\Local\\Android\\Sdk\\cmake\\3.31.6
+sdk.dir=C\:\\Users\\<사용자>\\AppData\\Local\\Android\\Sdk
+cmake.dir=C\:\\Users\\<사용자>\\AppData\\Local\\Android\\Sdk\\cmake\\3.31.6
 ```
 
 ```powershell
 npx expo run:android          # 빌드 · 폰 설치 · Metro 시작 (첫 빌드 약 6분)
 ```
 
-폰이 PC와 다른 망(LTE 등)이면 USB로 Metro를 잇는다. JS만 바꿨을 때도 이 방법으로 다시 띄우면 된다.
+폰이 PC와 다른 망(LTE · 다른 Wi-Fi)이면 앱이 PC의 망 IP로 JS를 찾다가 흰 화면이나 `ConnectException`으로 멈춘다. 빌드가 끝나면 `Ctrl+C`로 Metro를 끄고 USB로 다시 잇는다. JS만 바꿨을 때도 이 방법으로 띄우면 된다.
 
 ```powershell
 adb reverse tcp:8081 tcp:8081
-npx expo start --localhost    # 뜨면 a
+npx expo start --localhost    # 뜨면 터미널에서 a (폰의 Reload는 옛 주소로 간다)
 ```
 
 ## 문서
