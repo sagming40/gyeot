@@ -10,7 +10,7 @@
 
 ## 지금 상태
 
-개발 중이다(M1 · 캐릭터와 화면). 아직 설치해 쓸 수 있는 판이 없다. 단계와 진행 상황은 [docs/PLAN.md](docs/PLAN.md).
+**잠정 보류**(2026-12-17). M0(기틀)까지 했고 설치해 쓸 수 있는 판은 없다. 이유와 다시 볼 조건은 [docs/decisions/0003](docs/decisions/0003-pause-project.md). 단계와 진행 상황은 [docs/PLAN.md](docs/PLAN.md).
 
 ## 이 앱이 아닌 것
 
