@@ -8,7 +8,7 @@
 
 ## 확정된 것
 - 스택은 React Native + Expo(SDK 58)다. react-native는 npm 최신이 아니라 SDK가 묶은 값을 쓴다 — [decisions/0001](docs/decisions/0001-react-native-expo.md).
-- 1단계는 Android만, 서버 없음, 대본형 대화(AI 없음)다. 범위와 하지 않을 것은 [PLAN](docs/PLAN.md) "1단계 범위".
+- 1단계는 Android만, 서버 없음, 대본형 대화(AI 없음)다. 기능 범위와 하지 않을 것은 [REQUIREMENTS](docs/REQUIREMENTS.md).
 - Expo Go가 아니라 개발 빌드(development build)로 돌린다. SQLCipher · Face ID가 Expo Go에서 안 된다.
 
 - **제안을 확정으로 적지 않는다.** Claude가 추천한 것은 사용자가 OK할 때까지 decisions에 적지 않는다. PLAN에 적을 땐 "제안"으로 표시한다.
@@ -29,7 +29,8 @@
 | 질문 | 문서 |
 |---|---|
 | 지금 어디까지 왔고 바로 다음에 뭘 해? | [`docs/DEVLOG.md`](docs/DEVLOG.md) "현재 상태" |
-| 무엇을 어떤 순서로? 완료 기준은? 무엇을 안 해? | [`docs/PLAN.md`](docs/PLAN.md) |
+| 무엇을 어떤 순서로? 완료 기준은? | [`docs/PLAN.md`](docs/PLAN.md) |
+| 무슨 기능을 만들고 무엇을 안 해? 엣지 케이스는? | [`docs/REQUIREMENTS.md`](docs/REQUIREMENTS.md) |
 | 왜 이렇게 정했어? | [`docs/decisions/`](docs/decisions/README.md) |
 | 처음 보는 사람용 소개 · 상담 번호 | [`README.md`](README.md) |
 
